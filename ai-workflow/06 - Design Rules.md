@@ -60,6 +60,13 @@ The time to hit a target depends on its distance and size.
 - Keep spacing between buttons so users do not click the wrong one. Keep destructive actions (delete) away from common ones and ask for confirmation.
 - Do not make users aim at tiny icons, thin links, or crowded controls.
 
+### Placeholders
+
+- Every text field and search field has a placeholder that shows what to enter.
+- Be specific and short: `Search products`, `name@example.com`, `Search by ticket ID`.
+- Show an example format where it helps: `09XX XXX XXXX`.
+- A placeholder never replaces a label. Keep a visible label (or an accessible name for search fields) too, because the placeholder disappears when the user types.
+- Keep placeholder text readable. It should be lighter than typed text but still pass contrast.
 ## Writing inside the system
 
 All text in the interface must be **concise, short, and direct to the point**. This covers labels, buttons, descriptions, tags, tooltips, placeholders, empty states, and messages.

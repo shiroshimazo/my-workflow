@@ -58,3 +58,10 @@ Example:
 - Build exactly what was asked, no more, no less.
 - If something is unclear or risky, ask before building.
 - Be honest: tell me about problems, trade-offs, and things you are unsure about.
+
+## Skills 
+
+- Use only the `caveman` skill.
+- Do not use, load, or any other skill, even if one look relevant to the task.
+- if a task seems to need another skill, tell me instead using it.
+- Code, files names, commit messages, and security warnings stay normal and clear.

@@ -8,6 +8,25 @@ Every form and every piece of user input must be validated. Never accept bad dat
 - Trim spaces first. A field with only spaces counts as empty.
 - If the data is wrong, it is never saved.
 
+## Allowed characters
+
+Every text field accepts only the characters it needs. Decide the character type per field, and block the rest.
+
+- **Letters only** (names, city): letters from any language, plus spaces, hyphens, and apostrophes. Reject numbers and symbols.
+- **Numbers only** (quantity, age, ZIP code, phone): digits only. Reject letters and symbols.
+- **Letters and numbers** (username, address, product code): allow both, plus only the symbols the field needs.
+- **Free text** (notes, descriptions): allow everything, but enforce a max length and escape output.
+
+How to apply it:
+
+- Block invalid characters as the user types, and show a short hint under the field: `Letters only.`, `Numbers only.`
+- Handle pasted text the same way. Strip or reject invalid characters.
+- Never silently drop input with no feedback.
+- Show the right mobile keyboard: `inputmode="numeric"` for number fields.
+- Do not use `type="number"` for phone numbers, IDs, or codes. They can start with 0, so use a text input limited to digits.
+- Do not limit names to A-Z. That rejects accents, non-English names, and names like `O'Brien`.
+- Typing restrictions are for convenience. The server must still validate the same rules (see `04-security.md`).
+
 ## How to show errors
 
 - **Highlight each invalid field** with a red border and an error icon. Do not rely on color alone.
@@ -81,5 +100,7 @@ After building or changing a form, test at least these cases and confirm each is
 7. Very long input.
 8. Special characters and script text (`<script>alert(1)</script>`).
 9. All fields valid, which must succeed.
+10. Type letters into a numbers-only field, and numbers into a letters-only field.
+11. Paste invalid characters into a restricted field.
 
 For each failing case, check that the invalid field is highlighted red, the message says what to change, and nothing invalid is saved. State in your report which cases you tested.

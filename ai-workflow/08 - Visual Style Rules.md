@@ -35,6 +35,9 @@ Usability and accessibility come first, then style. Never sacrifice contrast, cl
 - Buttons: one clear primary per view, secondary and ghost styles for the rest.
 - Tables and lists: clean rows, subtle dividers, no zebra stripes unless needed.
 - Inputs: clear labels, visible focus state, restrained styling.
+- Inputs: clear labels, restrained styling.
+- No glow, ring, or shadow on focus in text fields and search fields.
+- Focus state: change the border color and keep the border 1px. Never remove focus indication completely.
 
 ## Motion
 - Subtle and fast (150-250ms), ease-out. Purpose only: feedback and state change.

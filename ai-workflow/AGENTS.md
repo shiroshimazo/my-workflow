@@ -29,6 +29,7 @@ Then give a short plan before changing anything. If you did not read all the fil
 - Build only what I asked. No extra features and no "just in case" code.
 - Work in small steps, one change at a time.
 - Ask before deleting files, dropping data, or adding dependencies.
+- Use only the caveman skill. No other skills.
 
 ## Before you finish
 
