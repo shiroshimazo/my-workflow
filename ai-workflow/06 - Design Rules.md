@@ -61,7 +61,6 @@ The time to hit a target depends on its distance and size.
 - Do not make users aim at tiny icons, thin links, or crowded controls.
 
 ### Placeholders
-
 - Every text field and search field has a placeholder that shows what to enter.
 - Be specific and short: `Search products`, `name@example.com`, `Search by ticket ID`.
 - Show an example format where it helps: `09XX XXX XXXX`.
@@ -81,9 +80,9 @@ Rules:
 - Error messages: say what happened and how to fix it. `Quantity must be 0 or more.`
 - Use the same word for the same thing everywhere (match the naming in `01-introduction.md`).
 
-|Instead of|Write|
-|---|---|
-|`Click here to add a new product to the inventory`|`Add product`|
-|`This field is required and must not be left empty`|`Required`|
-|`An error has occurred while saving your changes`|`Could not save. Try again.`|
-|`Products that are running low on stock`|`Low stock`|
+| Instead of                                          | Write                        |
+| --------------------------------------------------- | ---------------------------- |
+| `Click here to add a new product to the inventory`  | `Add product`                |
+| `This field is required and must not be left empty` | `Required`                   |
+| `An error has occurred while saving your changes`   | `Could not save. Try again.` |
+| `Products that are running low on stock`            | `Low stock`                  |

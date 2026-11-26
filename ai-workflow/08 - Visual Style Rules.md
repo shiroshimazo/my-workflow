@@ -23,6 +23,15 @@ Usability and accessibility come first, then style. Never sacrifice contrast, cl
 - Left-align text. Keep line length around 60-75 characters.
 - Tight, short headings. No gradient text.
 
+### Headings
+
+- Every page, modal, drawer, and form has one clear main heading that says what the user is doing (`Add category`, `Edit product`, `Delete order`).
+- The main heading is the largest text in its container. Use at least 20px for modals and forms, and 28px for pages. Use semibold weight.
+- Hierarchy inside a form: heading, then one short description (14px, secondary color), then field labels (13-14px, medium weight), then helper and error text (12-13px).
+- Field labels must never be the same size or weight as the heading.
+- Use real heading elements (`<h1>`, `<h2>`) and connect modals to their heading with `aria-labelledby`.
+- Keep the heading to 1-4 words. Start with a verb for actions.
+
 ## Layout
 - Align everything to a grid. Fewer, larger sections over many small boxes.
 - Do not wrap everything in cards. Use spacing and dividers first.
@@ -73,3 +82,4 @@ Short, direct, specific. Say what the thing does. No hype words.
 - [ ] Contrast and focus states pass
 - [ ] No item from the AI-slop blacklist
 - [ ] Looks intentional, not like a template
+- [ ] Every page, modal, and form has a clear, large main heading

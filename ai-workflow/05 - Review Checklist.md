@@ -17,6 +17,7 @@ Before saying a task is done, check your own work against this list. If any answ
 - [ ] Is there any duplicated logic?
 - [ ] Are constants and config in one place, with no magic values?
 - [ ] Does it match the project's structure and style?
+- [ ] Did I use existing components where they fit?
 
 ## No unnecessary code
 
@@ -41,3 +42,4 @@ Before saying a task is done, check your own work against this list. If any answ
 - [ ] Is the report short and direct, with no long explanations?
 - [ ] Are risks and assumptions included, but only if there are any?
 - [ ] Did I suggest a one-line commit message (without running git)?
+- [ ] Are `.sql` files and database files excluded from the commit?

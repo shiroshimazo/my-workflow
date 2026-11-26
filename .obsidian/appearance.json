@@ -3,5 +3,6 @@
     "mac-buttons",
     "deep-dark",
     "skiper106"
-  ]
+  ],
+  "showRibbon": true
 }

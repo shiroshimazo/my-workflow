@@ -13,6 +13,7 @@
 
 ## No unnecessary code
 
+- Use existing components before creating new ones.
 - No unused imports, variables, functions, or files.
 - No commented-out code and no leftover debug output.
 - No "just in case" features or abstractions. Build for today's need.
