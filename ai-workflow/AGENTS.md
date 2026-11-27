@@ -3,14 +3,16 @@
 Before writing, editing, or deleting any code, you MUST read every file in `ai-workflow/` in this order:
 
 1. `ai-workflow/00-README.md`
-2. `ai-workflow/01-Introduction.md`
-3. `ai-workflow/02-Process.md`
-4. `ai-workflow/03-Code-Standards.md`
-5. `ai-workflow/04-Security.md`
-6. `ai-workflow/05-Review-Checklist.md`
-7. `ai-workflow/06-Design-Rules.md`
-8. `ai-workflow/07-Validation-Rules.md`
-9. `ai-workflow/08-Visual-Design-Rules.md`
+2. `ai-workflow/01- Introduction.md`
+3. `ai-workflow/02 - Process.md`
+4. `ai-workflow/03 - Code Standards.md`
+5. `ai-workflow/04 - Security.md`
+6. `ai-workflow/05 - Review Checklist.md`
+7. `ai-workflow/06 - Design Rules.md`
+8. `ai-workflow/07 - Validation Rules.md`
+9. `ai-workflow/08 - Visual Style Rules.md`
+10. `ai-workflow/09-DESIGN-TOKENS.md`
+11. `ai-workflow/10 - Data Presentation Rules.md`
 
 Re-read them at the start of every new prompt, even if you read them earlier in this session. Do not rely on memory of earlier reads. If any file is missing or unreadable, stop and tell me instead of continuing.
 
@@ -18,7 +20,7 @@ Re-read them at the start of every new prompt, even if you read them earlier in 
 
 Start your first reply to each prompt with:
 
-`Workflow read: 00-09 ✔`
+`Workflow read: 00-10 ✔`
 
 Then give a short plan before changing anything. If you did not read all the files, do not write code.
 
@@ -33,5 +35,5 @@ Then give a short plan before changing anything. If you did not read all the fil
 
 ## Before you finish
 
-1. Run your work against `ai-workflow/05-review-checklist.md`.
-2. Report as defined in `ai-workflow/02-process.md` step 5: short and direct, nothing less, nothing more.
+1. Run your work against `ai-workflow/05 - Review Checklist.md`.
+2. Report as defined in `ai-workflow/02 - Process.md` step 5: short and direct, nothing less, nothing more.

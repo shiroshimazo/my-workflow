@@ -37,6 +37,7 @@ Usability and accessibility come first, then style. Never sacrifice contrast, cl
 - Align everything to a grid. Fewer, larger sections over many small boxes.
 - Use smaller gaps within related groups and larger gaps between groups, so labels, fields, and actions read in the right order.
 - Do not wrap everything in cards. Use spacing and dividers first.
+- Add a distinct surface only when it helps focus attention on the most important group.
 - Vary layout to fit the content. Do not repeat identical card grids.
 - Mobile-first, responsive, with comfortable tap targets (44px minimum).
 
