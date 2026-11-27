@@ -31,7 +31,7 @@ Users see attractive interfaces as easier to use and forgive small problems more
 
 - Use consistent spacing, alignment, type scale, and color palette across the system.
 - Use one UI library or design system and stay within it. No one-off styles.
-- Keep enough whitespace. Make visual hierarchy obvious: the important thing looks important.
+- Keep enough whitespace. Make visual hierarchy obvious: emphasize the information users need first, such as the value in a summary card rather than its label.
 - Looks never replace usability. A good-looking screen that is hard to use is still wrong.
 
 ## Occam's Razor: choose the simplest design
@@ -39,6 +39,7 @@ Users see attractive interfaces as easier to use and forgive small problems more
 When two designs solve the problem, pick the simpler one.
 
 - Remove any element, field, step, or option that does not help the user's goal.
+- Ask only for information the task needs. Combine fields when separate values serve no purpose, such as first and last name when only a full name is used.
 - Fewer clicks, fewer screens, fewer words.
 - Do not add UI "just in case".
 
@@ -49,7 +50,8 @@ Decision time grows with the number and complexity of choices.
 - Show one clear primary action per screen. Make secondary actions visually quieter.
 - Limit options. Use sensible defaults so users decide less.
 - Hide advanced options behind "More" or an expandable section (progressive disclosure).
-- For long lists, give search and filters instead of showing everything at once.
+- For long lists, let users scroll and type to search or filter the options.
+- For multiple selections from a list of short options, use toggle chips when they make scanning easier. Keep the selected state clear and keyboard accessible.
 
 ## Fitts's Law: make targets easy to reach
 
@@ -59,6 +61,7 @@ The time to hit a target depends on its distance and size.
 - Place frequent actions close to where the user is already looking or working.
 - Keep spacing between buttons so users do not click the wrong one. Keep destructive actions (delete) away from common ones and ask for confirmation.
 - Do not make users aim at tiny icons, thin links, or crowded controls.
+- Make text links recognizable through an underline or other persistent visual cue, with a visible hover and focus state.
 
 ### Placeholders
 - Every text field and search field has a placeholder that shows what to enter.
@@ -74,7 +77,8 @@ Rules:
 
 - Lead with the point. Cut filler words ("please note that", "in order to", "simply").
 - One idea per sentence. Use plain words and active voice.
-- Labels and buttons: 1-3 words. Buttons start with a verb: `Save product`, not `Click here to save`.
+- Labels and buttons: 1-3 words. Prefer clear actions such as `Save product` over `Click here to save`.
+- Use familiar, natural action labels that tell users what happens next, such as `Looks good` and `Take a new photo` when reviewing an image.
 - Tags and badges: 1-2 words (`Low stock`, `Archived`).
 - Descriptions: one short sentence, ideally under 15 words.
 - Error messages: say what happened and how to fix it. `Quantity must be 0 or more.`

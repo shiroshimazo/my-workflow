@@ -23,6 +23,7 @@ How to apply it:
 - Handle pasted text the same way. Strip or reject invalid characters.
 - Never silently drop input with no feedback.
 - Show the right mobile keyboard: `inputmode="numeric"` for number fields.
+- Use an input mask for fixed-format fields such as dates and phone numbers when it helps users enter the value. Show the format, allow paste and correction, and still validate the result on the server.
 - Do not use `type="number"` for phone numbers, IDs, or codes. They can start with 0, so use a text input limited to digits.
 - Do not limit names to A-Z. That rejects accents, non-English names, and names like `O'Brien`.
 - Typing restrictions are for convenience. The server must still validate the same rules (see `04-security.md`).
@@ -41,11 +42,11 @@ How to apply it:
 
 Say what is wrong and how to fix it.
 
-|Bad|Good|
-|---|---|
-|`Invalid input`|`Username must be 3-20 characters.`|
-|`Error`|`Enter a valid email, like name@example.com.`|
-|`Wrong password` (on sign up)|`Password must be at least 8 characters.`|
+| Bad                           | Good                                          |
+| ----------------------------- | --------------------------------------------- |
+| `Invalid input`               | `Username must be 3-20 characters.`           |
+| `Error`                       | `Enter a valid email, like name@example.com.` |
+| `Wrong password` (on sign up) | `Password must be at least 8 characters.`     |
 
 ## When to validate
 
@@ -63,13 +64,13 @@ Say what is wrong and how to fix it.
 
 ## Example: sign up form
 
-|Field|Rules|Example message|
-|---|---|---|
-|Username|Required. 3-20 chars. Letters, numbers, underscore only. Starts with a letter. Not already taken.|`Username must be 3-20 characters and start with a letter.`|
-|Full name|Required. 2-60 chars. Letters from any language, spaces, hyphens, apostrophes. Must contain a letter.|`Enter your full name.`|
-|Email|Required. Valid email format. Max 254 chars. No spaces. Not already used.|`Enter a valid email, like name@example.com.`|
-|Password|Required. At least 8 chars. Reject common or trivial passwords (`11111111`, `password`) and a password equal to the username or email.|`Password must be at least 8 characters.`|
-|Confirm password|Required. Must match password.|`Passwords do not match.`|
+| Field            | Rules                                                                                                                                  | Example message                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Username         | Required. 3-20 chars. Letters, numbers, underscore only. Starts with a letter. Not already taken.                                      | `Username must be 3-20 characters and start with a letter.` |
+| Full name        | Required. 2-60 chars. Letters from any language, spaces, hyphens, apostrophes. Must contain a letter.                                  | `Enter your full name.`                                     |
+| Email            | Required. Valid email format. Max 254 chars. No spaces. Not already used.                                                              | `Enter a valid email, like name@example.com.`               |
+| Password         | Required. At least 8 chars. Reject common or trivial passwords (`11111111`, `password`) and a password equal to the username or email. | `Password must be at least 8 characters.`                   |
+| Confirm password | Required. Must match password.                                                                                                         | `Passwords do not match.`                                   |
 
 Notes:
 

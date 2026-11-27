@@ -14,6 +14,7 @@ Usability and accessibility come first, then style. Never sacrifice contrast, cl
 - Generous whitespace. Use a consistent spacing scale (for example 4/8/12/16/24/32/48).
 - One accent color, used sparingly for primary actions and key states.
 - A restrained neutral palette (3-5 neutrals) with strong text contrast.
+- Keep accent colors restrained, especially in dark mode; check that less saturated colors still meet contrast requirements.
 - Hierarchy through size, weight, and spacing, not decoration.
 - Flat surfaces with thin 1px borders. Use shadows rarely and only soft ones.
 
@@ -34,6 +35,7 @@ Usability and accessibility come first, then style. Never sacrifice contrast, cl
 
 ## Layout
 - Align everything to a grid. Fewer, larger sections over many small boxes.
+- Use smaller gaps within related groups and larger gaps between groups, so labels, fields, and actions read in the right order.
 - Do not wrap everything in cards. Use spacing and dividers first.
 - Vary layout to fit the content. Do not repeat identical card grids.
 - Mobile-first, responsive, with comfortable tap targets (44px minimum).
