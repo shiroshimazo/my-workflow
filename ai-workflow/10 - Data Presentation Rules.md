@@ -17,6 +17,8 @@ Apply these rules to dashboards, charts, and data tables. Keep the data needed f
 
 ## Tables
 
+- Define fixed table and column widths for desktop, tablet, and mobile. Change widths only at layout breakpoints. Never auto-size the table or columns to fit content.
+- Never add scrollbars to individual columns, headers, or cells. Wrap long text and let rows grow taller. If the table exceeds the available width, allow horizontal scrolling only on the table's outer container.
 - Right-align numeric columns so values are easy to compare. Use tabular numerals where available; keep text columns left-aligned.
 - Set column headers apart from row values with clear spacing and a quieter text style.
 - In sortable tables, show which column is sorted and in which direction, and keep the displayed row order consistent with that state. Make the sort state available to assistive technology.
