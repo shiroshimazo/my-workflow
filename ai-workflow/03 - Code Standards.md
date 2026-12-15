@@ -1,3 +1,16 @@
+## Coding principles
+
+- **DRY (Don't Repeat Yourself)** — Define each rule in one place. Share logic when every use should change together.
+- **KISS (Keep It Simple, Stupid)** — Choose the simplest solution that meets the requirements and handles edge cases.
+
+### SOLID
+
+- **Single responsibility** — Give each module one reason to change.
+- **Open/closed** — When behavior varies, make it easy to add a new variant without rewriting stable logic.
+- **Liskov substitution** — A replacement must honor the original type's promises about inputs, outputs, and behavior.
+- **Interface segregation** — Keep interfaces focused so callers depend only on the operations they use.
+- **Dependency inversion** — Let core logic define what it needs. Have implementation details, such as database adapters, satisfy that contract.
+
 ## Naming
 
 - Names say what a thing is or does: `getUserById`, not `getData`.
@@ -17,11 +30,9 @@
 - No unused imports, variables, functions, or files.
 - No commented-out code and no leftover debug output.
 - No "just in case" features or abstractions. Build for today's need.
-- No duplicated logic. Extract it once and reuse it.
 
 ## Clarity
 
-- Prefer simple, direct solutions over clever ones.
 - No magic numbers or strings. Use named constants.
 - Keep configuration (URLs, limits, settings) in one place, not scattered.
 
