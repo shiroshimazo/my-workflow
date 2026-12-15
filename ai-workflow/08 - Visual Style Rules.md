@@ -44,6 +44,7 @@ Usability and accessibility come first, then style. Never sacrifice contrast, cl
 ## Components
 - One icon set, one stroke weight, consistent size. Never emoji as icons.
 - One radius value family (for example 6-8px). Do not round everything fully.
+- For nested corners with equal spacing on both sides, use **inner radius + gap = outer radius** to keep the curves concentric. Measure the gap between the two outer edges, including the container's border. For example, an 8px inner radius plus an 8px gap gives a 16px outer radius.
 - Buttons: one clear primary per view, secondary and ghost styles for the rest.
 - Tables and lists: clean rows, subtle dividers, no zebra stripes unless needed.
 - Inputs: clear labels, visible focus state, restrained styling.
