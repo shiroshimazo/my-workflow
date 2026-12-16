@@ -31,7 +31,8 @@ Short and direct. Nothing less, nothing more.
 - No long explanations, no restating the task, no filler.
 - Never leave out a risk, assumption, or unverified item just to be short.
 - Never run `git add` or `git commit`. I do that myself.
-- Keep database files, dumps, backups and real data out of version control. Reviewed SQL schema definitions, migrations and synthetic seed data may be versioned. Check their contents for secrets and personal data.
+- Before creating SQL migrations, ensure the project's root `.gitignore` includes `*.[sS][qQ][lL]` to exclude SQL files in every directory, regardless of extension case. Verify each migration with `git check-ignore -v -- <path>`. Report already tracked migrations without changing the Git index.
+- Keep database files, dumps, backups and real data out of version control.
 
 ## Scope control
 

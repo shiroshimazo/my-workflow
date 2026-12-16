@@ -42,4 +42,5 @@ Before saying a task is done, check your own work against this list. Check each 
 - [ ] Is the report short and direct, with no long explanations?
 - [ ] Are risks and assumptions included, but only if there are any?
 - [ ] Did I suggest a one-line commit message (without running git)?
-- [ ] Do database changes follow the version control rules in `02-process.md`?
+- [ ] Did I verify that Git ignores every new SQL migration and report any tracked migrations as described in `02-process.md`?
+- [ ] Are database files, dumps, backups and real data excluded from version control?

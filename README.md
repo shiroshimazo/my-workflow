@@ -39,6 +39,10 @@ AI assistants write code fast, but without clear instructions the result can be 
 
 Other tools: if your AI tool uses a different instruction file (for example `CLAUDE.md`), add a single line pointing to `ai-workflow/` and `context.md`.
 
+## SQL migrations
+
+Add `*.[sS][qQ][lL]` to the target project's root `.gitignore`. This excludes all SQL files, including migrations, schemas and seed scripts. Keep migration copies available for deployment and recovery outside Git. Already tracked files remain tracked.
+
 ## How to give a task
 
 Use this shape for every prompt:
