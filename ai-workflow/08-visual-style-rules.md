@@ -5,9 +5,9 @@ Goal: modern, minimal, intentional. It should not look AI-generated or templated
 Usability and accessibility come first, then style. Never sacrifice contrast, clarity, or tap targets for looks.
 
 ## Before designing
-1. Define design tokens first (colors, type scale, spacing scale, radius, border, shadow) in one place. Never invent values inline.
+1. Follow the user's design token preference in [[09-design-token-guide]]. Tokens are optional.
 2. Choose a visual direction that fits the product and audience, and record it in `context.md`. Do not default to a generic SaaS look.
-3. Reuse existing tokens and components. Do not restyle what already exists.
+3. Reuse existing components and styles, including tokens where applicable. Do not restyle what already exists.
 
 ## Minimal means
 - Remove before adding. Every element must earn its place.
@@ -61,7 +61,7 @@ Usability and accessibility come first, then style. Never sacrifice contrast, cl
 Every screen and component needs loading, empty, error, and success states. Design the empty state with a short helpful message and an action.
 
 ## Dark mode
-If supported, use token-based themes. Do not just invert colors. Re-check contrast.
+If supported, follow the project's theming approach. Do not just invert colors. Re-check contrast.
 
 ## AI-slop blacklist (never do these)
 - Purple-to-blue or rainbow gradients, gradient text, neon glows
@@ -74,13 +74,13 @@ If supported, use token-based themes. Do not just invert colors. Re-check contra
 - Filler copy ("Welcome back!", "Unlock the power of...", "Seamless experience")
 - Random decorative blobs, orbs, grids, or sparkles
 - Different radius, spacing, or colors on every component
-- Using a default component library look without adjusting tokens
+- Using component defaults that clash with the project's visual direction
 
 ## Copy
 Short, direct, specific. Say what the thing does. No hype words.
 
 ## Self-check before finishing
-- [ ] Uses only defined tokens
+- [ ] Respects the user's choice about design tokens
 - [ ] Could I remove any element without losing meaning?
 - [ ] One clear primary action per view
 - [ ] Contrast and focus states pass

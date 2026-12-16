@@ -36,7 +36,7 @@ How to apply it:
 - Move focus to the first invalid field.
 - Keep what the user typed. Never clear the whole form because of an error. (Never re-fill password fields from the server.)
 - Clear an error as soon as the user fixes that field.
-- Error text follows `05-design-rules.md`: concise, short, direct.
+- Error text follows `06-design-rules.md`: concise, short, direct.
 
 ### Message pattern
 

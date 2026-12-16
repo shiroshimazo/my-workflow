@@ -13,41 +13,14 @@ AI assistants write code fast, but without clear instructions the result can be 
 - Concrete rules it can follow and check itself against
 - A visual style that avoids the templated "AI look"
 
-## What's inside
+## Workflow guide
 
-```
-.
-├── README.md
-├── LICENSE
-├── AGENTS.md                            copy to your project root
-└── ai-workflow/
-    ├── 00-README.md                     index, read order, how to use
-    ├── 01-introduction.md               goals, naming convention, semantic code
-    ├── 02-process.md                    how the AI and I work together
-    ├── 03-code-standards.md             readability and maintainability rules
-    ├── 04-security.md                   protecting data and access
-    ├── 05-review-checklist.md           self-check before a task is "done"
-    ├── 06-design-rules.md               UI/UX laws and concise interface text
-    ├── 07-validation-rules.md           form validation and error messages
-    └── 08-visual-style-rules.md         modern, minimal look and AI-slop blacklist
-```
-
-| File                       | What it covers                                                                                                         |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `AGENTS.md`                | Makes the AI read every workflow file, and confirm it did, before writing code on each prompt                          |
-| `01-introduction.md`       | The qualities that matter, naming convention, semantic code, and priority order when rules conflict                    |
-| `02-process.md`            | Understand, plan, build in small steps, self-review, report. The AI never runs `git add` or `git commit`              |
-| `03-code-standards.md`     | Function size, structure, no unnecessary code, comments, error handling                                                |
-| `04-security.md`           | Input validation, queries, authentication and authorization, secrets, logging, uploads                                 |
-| `05-review-checklist.md`   | A checklist the AI runs against its own work before finishing                                                          |
-| `06-design-rules.md`       | Jakob's, Miller's, Hick's, Fitts's laws, Peak-End Rule, Aesthetic-Usability Effect, Occam's Razor, and concise writing |
-| `07-validation-rules.md`   | Form validation on client and server, red-highlighted fields with clear messages, and required test cases              |
-| `08-visual-style-rules.md` | Design tokens first, minimal layout and typography, subtle motion, required UI states, and an AI-slop blacklist        |
+[The workflow index](ai-workflow/00-README.md) lists the core rules and when to read each topic, including [design tokens](ai-workflow/09-design-token-guide.md) and [data presentation](ai-workflow/10-data-presentation.md).
 
 ## Quick start
 
-1. **Copy the folder.** Put `ai-workflow/` into your project (or keep it in a shared place such as an Obsidian vault).
-2. **Copy `AGENTS.md`** into your project root. Codex and other agents that support it load it automatically, so the AI reads the whole workflow before writing code on every prompt.
+1. **Copy the folder.** Copy `ai-workflow/` into the target project root.
+2. **Copy [ai-workflow/AGENTS.md](ai-workflow/AGENTS.md) to the project root** as `AGENTS.md`. If that file already exists, merge the instructions to preserve project rules.
 3. **Create `context.md`** in your project root. It holds everything specific to that project, so the workflow files stay reusable:
 
    ```markdown
@@ -55,8 +28,9 @@ AI assistants write code fast, but without clear instructions the result can be 
    # Project Context
    - Stack: (language, framework, database)
    - Naming exceptions: (stack conventions that override the naming table)
-   - Applicable workflow files: (for example, skip 06-08 for an API-only project)
+   - Project docs: (links to business rules, roles and data model)
    - Visual direction: (for example, warm neutral, one green accent)
+   - Design tokens (optional): provide my own, suggest a set for approval, or skip
    - Commands: (run, test, lint)
    - Notes: (anything else the AI should know)
    ```
@@ -92,14 +66,13 @@ Details:
 
 Limits:
 - Only the navigation bar. Don't change other pages.
-- Use existing design tokens. If none exist, create them first.
+- Reuse existing styles. Ask before introducing design tokens.
 - No new dependencies.
 ```
 
 Tips:
 
 - **One task per prompt.** Small, focused changes give the cleanest results.
-- **Check the confirmation line.** Each reply should start with `Workflow read: 00-08 ✔`. If it doesn't, tell the AI to read the workflow first.
 - **Ask for a plan on bigger tasks.** "Show your plan and wait for my approval before coding."
 - **Review against the checklist.** "Run `05-review-checklist.md` against your work and show the results."
 - **Fix with specifics.** If the AI repeats a mistake, find the missing rule and add it to the right file.
@@ -112,7 +85,7 @@ Tips:
 - **One concept, one name.** Names describe purpose and stay consistent everywhere.
 - **Design by proven UI/UX laws.** Familiar patterns, few choices, large targets, and short, direct text.
 - **Never accept bad data.** Validate every form on the server, highlight what is wrong, and say how to fix it.
-- **Modern and minimal, never templated.** Define tokens first, remove before adding, and avoid the AI-slop look.
+- **Modern and minimal, never templated.** Keep styles consistent and let the user decide whether to use design tokens.
 - **You stay in control.** The AI plans first, asks before risky changes, and never commits for you.
 
 When rules conflict, the priority is: security, correctness, clarity, maintainability, then brevity and performance.
@@ -131,7 +104,7 @@ If your stack has its own conventions (for example `snake_case` files in Python,
 
 ## Works across stacks
 
-The rules describe *how to work*, not a specific language or framework, so they carry over to most projects. Put stack-specific details in each project's `context.md`. For projects without a UI (CLI tools, APIs, scripts), list which workflow files apply so the AI skips the design and visual rules.
+The rules describe *how to work*, not a specific language or framework, so they carry over to most projects. Put stack-specific details in each project's `context.md`. For API-only tasks, apply input validation and skip unrelated visual guidance.
 
 ## Customizing it
 
@@ -140,7 +113,7 @@ This is a starting point. Make it yours:
 - Change any rule that doesn't match how you build.
 - When the AI does something you dislike, find the missing rule and add it to the right file.
 - Keep project-specific details (stack, libraries, roles, visual direction) in each project's `context.md`.
-- If you add a workflow file, also add it to `AGENTS.md` and the file table above.
+- If you add a workflow file, update the reading guide in `ai-workflow/00-README.md`.
 
 ## Limitations
 

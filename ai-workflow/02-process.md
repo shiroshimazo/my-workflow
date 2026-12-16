@@ -31,7 +31,7 @@ Short and direct. Nothing less, nothing more.
 - No long explanations, no restating the task, no filler.
 - Never leave out a risk, assumption, or unverified item just to be short.
 - Never run `git add` or `git commit`. I do that myself.
-- Never commit `.sql` files or database files, including dumps, backups, and SQLite/Postegre database files.
+- Keep database files, dumps, backups and real data out of version control. Reviewed SQL schema definitions, migrations and synthetic seed data may be versioned. Check their contents for secrets and personal data.
 
 ## Scope control
 
