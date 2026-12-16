@@ -13,16 +13,17 @@ Every form and every piece of user input must be validated. Never accept bad dat
 Every text field accepts only the characters it needs. Decide the character type per field, and block the rest.
 
 - **Letters only** (names, city): letters from any language, plus spaces, hyphens, and apostrophes. Reject numbers and symbols.
-- **Numbers only** (quantity, age, ZIP code, phone): digits only. Reject letters and symbols.
+- **Digits only** (whole-item counts, age, numeric IDs): accept only `0` through `9`. Block letters (including `e` and `E`), spaces, signs and punctuation as the user types. Keep the previous value and allow editing, deletion and navigation.
 - **Letters and numbers** (username, address, product code): allow both, plus only the symbols the field needs.
 - **Free text** (notes, descriptions): allow everything, but enforce a max length and escape output.
 
 How to apply it:
 
 - Block invalid characters as the user types, and show a short hint under the field: `Letters only.`, `Numbers only.`
-- Handle pasted text the same way. Strip or reject invalid characters.
+- Reject an invalid paste into a numeric field as a whole. Keep the previous value and show a hint so pasting `1.5` into a whole-item count cannot turn it into `15`. Apply the same checks to autofill and dropped text.
 - Never silently drop input with no feedback.
-- Show the right mobile keyboard: `inputmode="numeric"` for number fields.
+- Request the number keypad on mobile for every digits-only field. On the web, use `type="text" inputmode="numeric"` with input validation. The keyboard hint alone cannot block invalid input.
+- For fields that allow decimals, request `inputmode="decimal"`. Allow a decimal separator or a leading minus only when the field's format permits it.
 - Use an input mask for fixed-format fields such as dates and phone numbers when it helps users enter the value. Show the format, allow paste and correction, and still validate the result on the server.
 - Do not use `type="number"` for phone numbers, IDs, or codes. They can start with 0, so use a text input limited to digits.
 - Do not limit names to A-Z. That rejects accents, non-English names, and names like `O'Brien`.
@@ -101,7 +102,8 @@ After building or changing a form, test at least these cases and confirm each is
 7. Very long input.
 8. Special characters and script text (`<script>alert(1)</script>`).
 9. All fields valid, which must succeed.
-10. Type letters into a numbers-only field, and numbers into a letters-only field.
-11. Paste invalid characters into a restricted field.
+10. In a digits-only field, enter `12`, then try `a`, `e`, `+`, `-`, a space and a period. The value must stay `12`. Verify backspace and further digit entry still work. Try numbers in a letters-only field too.
+11. Paste invalid characters into a restricted field. For digits-only fields, verify that pasting `1.5` or `12a` leaves the previous value unchanged and shows a hint.
+12. Focus each digits-only field on mobile and verify the number keypad opens on supported devices.
 
 For each failing case, check that the invalid field is highlighted red, the message says what to change, and nothing invalid is saved. State in your report which cases you tested.
