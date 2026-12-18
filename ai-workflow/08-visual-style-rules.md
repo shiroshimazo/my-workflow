@@ -46,10 +46,14 @@ Usability and accessibility come first, then style. Never sacrifice contrast, cl
 - One radius value family (for example 6-8px). Do not round everything fully.
 - Buttons: one clear primary per view, secondary and ghost styles for the rest.
 - Tables and lists: clean rows, subtle dividers, no zebra stripes unless needed.
-- Inputs: clear labels, visible focus state, restrained styling.
-- Inputs: clear labels, restrained styling.
-- No glow, ring, or shadow on focus in text fields and search fields.
-- Focus state: change the border color and keep the border 1px. Never remove focus indication completely.
+
+### Form fields
+
+- Give search fields, text fields and other inputs clear labels or accessible names. Follow [[06-design-rules#Placeholders]] for placeholder text.
+- Keep fields and their wrappers free of glows, shadows and decorative rings in every state, including idle, hover, active and focused.
+- Show keyboard and pointer focus by changing the 1px border color. Keep the focus indicator visible with at least 3:1 contrast against adjacent colors.
+- Keep the search placeholder visible whenever the field is empty, even on focus. Use at least 4.5:1 contrast against the field background. Reserve enough space for icons so they never cover the text.
+- Match each search field icon's width and height to the placeholder font size. For example, pair 14px text with a 14px square icon. Center icons vertically with the text and keep button tap targets at least 44px.
 
 ### Nested corners
 
