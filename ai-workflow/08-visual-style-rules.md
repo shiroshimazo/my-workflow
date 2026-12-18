@@ -44,13 +44,73 @@ Usability and accessibility come first, then style. Never sacrifice contrast, cl
 ## Components
 - One icon set, one stroke weight, consistent size. Never emoji as icons.
 - One radius value family (for example 6-8px). Do not round everything fully.
-- For nested corners with equal spacing on both sides, use **inner radius + gap = outer radius** to keep the curves concentric. Measure the gap between the two outer edges, including the container's border. For example, an 8px inner radius plus an 8px gap gives a 16px outer radius.
 - Buttons: one clear primary per view, secondary and ghost styles for the rest.
 - Tables and lists: clean rows, subtle dividers, no zebra stripes unless needed.
 - Inputs: clear labels, visible focus state, restrained styling.
 - Inputs: clear labels, restrained styling.
 - No glow, ring, or shadow on focus in text fields and search fields.
 - Focus state: change the border color and keep the border 1px. Never remove focus indication completely.
+
+### Nested corners
+
+For a button inside a card or an image inside a frame, measure the gap from the outer edge of the container to the outer edge of the child. When both sides of a corner have equal spacing, use `gap = padding + border`. Let `R` be the outer radius.
+
+- Up to `R / 2`, use `inner radius = R - gap` to keep the corners concentric. With a 12px radius and 4px padding, the inner radius is 8px without a border or 7px with a 1px border.
+- From `R / 2` to about `1.25 * R`, keep the inner radius at `R / 2`.
+- From `1.25 * R` to `2 * R`, interpolate linearly from `R / 2` to the child's usual radius (`ownRadius`). At larger gaps, use the child's usual radius.
+
+#### Small gaps
+
+Use the same variables for the spacing and the radius so they update together.
+
+```css
+.card {
+  --radius: 12px;
+  --padding: 4px;
+  --border: 1px;
+  border: var(--border) solid var(--border-color);
+  border-radius: var(--radius);
+  padding: var(--padding);
+}
+
+.card > .inner {
+  border-radius: calc(var(--radius) - var(--border) - var(--padding));
+}
+```
+
+#### All gap sizes
+
+```ts
+export function nestedRadius(options: {
+  outerRadius: number;
+  padding: number;
+  border?: number;
+  ownRadius: number;
+}): number {
+  const { outerRadius, padding, border = 0, ownRadius } = options;
+  const gap = padding + border;
+  const concentricRadius = outerRadius - gap;
+  const minimumRadius = outerRadius / 2;
+
+  if (concentricRadius >= minimumRadius) return concentricRadius;
+
+  const easeStart = outerRadius * 1.25;
+  const easeEnd = outerRadius * 2;
+
+  if (gap <= easeStart) return minimumRadius;
+  if (gap >= easeEnd) return ownRadius;
+
+  const progress = (gap - easeStart) / (easeEnd - easeStart);
+  return minimumRadius + (ownRadius - minimumRadius) * progress;
+}
+```
+
+#### Check nested corners
+
+- Every rounded element inside another uses a computed inner radius, not a copied one.
+- The border width is included whenever the outer element has a border.
+- Only change `padding` or `border` through the same variables the radius reads from, so the radius updates with them.
+- A large gap (about `R / 2` or more) uses the exception, not plain subtraction.
 
 ## Motion
 - Subtle and fast (150-250ms), ease-out. Purpose only: feedback and state change.
