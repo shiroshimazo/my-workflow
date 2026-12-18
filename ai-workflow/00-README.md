@@ -10,7 +10,17 @@ Start with the project's `context.md` for its stack, commands, business rules an
 - [[04-security]] covers data protection and access control.
 - Use [[05-review-checklist]] before finishing.
 
-## Read when relevant
+## Required for every UI component task
+
+Every time you build, change, redesign or fix a UI component, even for a small fix, review all five guides before starting and follow every rule that applies to the requested change. This applies even when the prompt says nothing about design or UX.
+
+- [[06-design-rules]]
+- [[07-validation-rules]]
+- [[08-visual-style-rules]]
+- [[09-design-token-guide]]
+- [[10-data-presentation]]
+
+## Read when relevant for other tasks
 
 Combine all applicable topics. For example, a stock adjustment form needs both validation and interface guidance.
 

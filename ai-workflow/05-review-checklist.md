@@ -28,6 +28,7 @@ Before saying a task is done, check your own work against this list. Check each 
 
 - [ ] Are errors and edge cases handled (empty, missing, invalid)?
 - [ ] Did I verify the requested behavior?
+- [ ] For each UI component I built, changed, redesigned or fixed, did I verify the change against all applicable rules in the five guides listed in [[00-README#Required for every UI component task]]?
 
 ## Security
 
