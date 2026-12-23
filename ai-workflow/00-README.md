@@ -8,6 +8,7 @@ Start with the project's `context.md` for its stack, commands, business rules an
 - [[02-process]] covers planning, approvals and reporting.
 - [[03-code-standards]] covers code structure and maintainability.
 - [[04-security]] covers data protection and access control.
+- Review and follow all rules in [[07-validation-rules]] and [[08-visual-style-rules]] for every task.
 - Use [[05-review-checklist]] before finishing.
 
 ## Required for every UI component task
@@ -27,8 +28,7 @@ Combine all applicable topics. For example, a stock adjustment form needs both v
 | Task | Read |
 | --- | --- |
 | Interface layout, interactions or copy | [[06-design-rules]] |
-| Input handling, including API requests | [[07-validation-rules]] |
-| Visual styling or themes | [[08-visual-style-rules]] and [[09-design-token-guide]] |
+| Visual styling or themes | [[09-design-token-guide]] |
 | Tables, charts or dashboard metrics | [[10-data-presentation]] |
 
 See [[README]] for setup and [[AGENTS]] for the project instructions.

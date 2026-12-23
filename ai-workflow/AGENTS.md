@@ -1,5 +1,7 @@
 ## Before working
 
+For every task, including non-UI work and small fixes, review and follow all rules in `ai-workflow/07-validation-rules.md` and `ai-workflow/08-visual-style-rules.md`.
+
 Read `ai-workflow/00-README.md` and follow its reading guide. Use the project's `context.md` and relevant existing code. Reuse unchanged instructions in the current conversation. Reopen files when they change or their contents are no longer available. Report missing guidance if it affects the task.
 
 ## While working
