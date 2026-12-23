@@ -64,10 +64,9 @@ The time to hit a target depends on its distance and size.
 - Make text links recognizable through an underline or other persistent visual cue, with a visible hover and focus state.
 
 ### Placeholders
-- Every text field and search field has a placeholder that shows what to enter.
-- Be specific and short: `Search products`, `name@example.com`, `Search by ticket ID`.
-- Show an example format where it helps: `09XX XXX XXXX`.
-- A placeholder never replaces a label. Keep a visible label (or an accessible name for search fields) too, because the placeholder disappears when the user types.
+- Place a visible label above each text field. Keep it there while the user types, after the field loses focus and when an error appears.
+- Use the placeholder for a short example, never as the label. For example, pair the label `Email` with `name@example.com` and `Phone number` with `09XX XXX XXXX`.
+- Give each search field an accessible name and a short placeholder that describes what to search for, such as `Search by ticket ID`.
 - Keep placeholder text readable. It should be lighter than typed text but still pass contrast.
 ## Writing inside the system
 
