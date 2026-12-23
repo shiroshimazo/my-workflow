@@ -121,6 +121,14 @@ export function nestedRadius(options: {
 - No bouncing, floating, parallax, or looping decoration.
 - Respect `prefers-reduced-motion`.
 
+### Checkbox feedback
+
+1. Show a pressed state immediately. Keep the value unchanged until activation. Clear the pressed state if the user cancels.
+2. On activation, update the checked state immediately. Finish the checkmark transition in 150ms using `duration-feedback` and `easing-feedback` from [[09-design-token-guide]]. Skip the transition for reduced motion.
+3. For task lists, strike through the completed task label as the checkmark appears. Keep the text readable. Remove the strike when unchecked. Leave labels unchanged for settings and selection.
+
+Verify with a tap and the Space key. Toggle twice quickly and check that the mark and label match the final value.
+
 ## States
 Every screen and component needs loading, empty, error, and success states. Design the empty state with a short helpful message and an action.
 
