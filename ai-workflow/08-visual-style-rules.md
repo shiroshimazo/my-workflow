@@ -55,66 +55,115 @@ Usability and accessibility come first, then style. Never sacrifice contrast, cl
 - Keep the search placeholder visible whenever the field is empty, even on focus. Use at least 4.5:1 contrast against the field background. Reserve enough space for icons so they never cover the text.
 - Match each search field icon's width and height to the placeholder font size. For example, pair 14px text with a 14px square icon. Center icons vertically with the text and keep button tap targets at least 44px.
 
-### Nested corners
 
-For a button inside a card or an image inside a frame, measure the gap from the outer edge of the container to the outer edge of the child. When both sides of a corner have equal spacing, use `gap = padding + border`. Let `R` be the outer radius.
+Apply correct nested corner radius (outer radius = inner radius + padding) when building or reviewing UI. Use this whenever a rounded element sits inside another rounded element, such as cards with images or buttons, inputs with inner buttons, modals, dropdown menus with hover items, segmented controls, sidebars or bento grids, or when the user mentions border-radius, rounded corners, or corners that look "off", even if they don't ask for this rule by name.
+# Concentric corner radius
 
-- Up to `R / 2`, use `inner radius = R - gap` to keep the corners concentric. With a 12px radius and 4px padding, the inner radius is 8px without a border or 7px with a 1px border.
-- From `R / 2` to about `1.25 * R`, keep the inner radius at `R / 2`.
-- From `1.25 * R` to `2 * R`, interpolate linearly from `R / 2` to the child's usual radius (`ownRadius`). At larger gaps, use the child's usual radius.
+## The rule
 
-#### Small gaps
+```
+outer radius = inner radius + gap
+inner radius = max(0, outer radius - gap)
+```
 
-Use the same variables for the spacing and the radius so they update together.
+The **gap** is the space between the two edges: the parent's padding, plus the parent's border width if it has one.
+
+Why: two curves look parallel only when they share the same center. If both use the same radius, the gap gets wider at the corner and the shape looks pinched.
+
+|Outer|Gap|Inner|Result|
+|---|---|---|---|
+|16px|8px|16px|Wrong|
+|24px|8px|16px|Correct|
+|16px|8px|8px|Correct|
+
+## Which value to calculate
+
+- If the container radius is already set by the design system, calculate the inner one.
+- If the child radius is fixed (for example, a standard button), calculate the outer one.
+
+## CSS
+
+Keep radius and padding in variables so they cannot drift apart.
 
 ```css
 .card {
-  --radius: 12px;
-  --padding: 4px;
+  --radius: 24px;
+  --pad: 8px;
   --border: 1px;
-  border: var(--border) solid var(--border-color);
+  border: var(--border) solid #ddd;
   border-radius: var(--radius);
-  padding: var(--padding);
+  padding: var(--pad);
 }
 
 .card > .inner {
-  border-radius: calc(var(--radius) - var(--border) - var(--padding));
+  border-radius: max(0px, calc(var(--radius) - var(--pad) - var(--border)));
 }
 ```
 
-#### All gap sizes
+## Tailwind (default scale)
 
-```ts
-export function nestedRadius(options: {
-  outerRadius: number;
-  padding: number;
-  border?: number;
-  ownRadius: number;
-}): number {
-  const { outerRadius, padding, border = 0, ownRadius } = options;
-  const gap = padding + border;
-  const concentricRadius = outerRadius - gap;
-  const minimumRadius = outerRadius / 2;
+```html
+<div class="rounded-3xl p-2">   <!-- 24px radius, 8px padding -->
+  <div class="rounded-2xl"></div> <!-- 16px -->
+</div>
+```
 
-  if (concentricRadius >= minimumRadius) return concentricRadius;
+Check the project's theme first, because custom themes (including shadcn/ui) often change what each `rounded-*` class means.
 
-  const easeStart = outerRadius * 1.25;
-  const easeEnd = outerRadius * 2;
+## Edge cases
 
-  if (gap <= easeStart) return minimumRadius;
-  if (gap >= easeEnd) return ownRadius;
+- **Gap equal to or bigger than the outer radius:** the formula gives 0 or less. A square inner corner is mathematically fine, but a small radius from the design system often looks better.
+- **Large gap (about 24px or more):** the corners no longer read as a pair, so choose each radius on its own. This is a visual judgment, not a strict limit.
+- **Pill shapes and circles:** `rounded-full` inside `rounded-full` already works.
+- **Different horizontal and vertical padding:** use `border-radius: <R - padding-x> / <R - padding-y>`, or make the padding equal near the corners.
+- **Child touching only some corners** (such as a card header image): apply the radius to those corners only.
+- **More than two levels:** repeat the subtraction at each level.
 
-  const progress = (gap - easeStart) / (easeEnd - easeStart);
-  return minimumRadius + (ownRadius - minimumRadius) * progress;
+## When reviewing UI
+
+1. Find every rounded element nested in a rounded parent.
+2. Measure the outer radius, the gap and the inner radius.
+3. Report each mismatch as: element, current values, corrected value.
+4. Fix it with the smallest change and leave the rest of the styling alone.
+
+## Apple-style corners (squircle)
+
+Use `apple-corners` when the user asks for Apple or iOS corners, squircles, or smoother rounding on buttons, cards and images. A squircle bends gradually where a straight edge meets a curve.
+
+- Use the same curve across buttons, cards and images. Follow the nested radius rule above for their sizes.
+- Always pair `corner-shape: squircle` with a nonzero border radius. Increase the radius if the corners look too tight.
+- Keep circles and pills as plain `rounded-full`.
+- Chrome and Edge support squircles from version 139. Safari versions without support keep the normal rounding automatically. No JavaScript is needed.
+
+### CSS
+
+```css
+/* Example code for a button */
+.button {
+  border-radius: 24px;
+  corner-shape: squircle;
 }
 ```
 
-#### Check nested corners
+### Tailwind v4
 
-- Every rounded element inside another uses a computed inner radius, not a copied one.
-- The border width is included whenever the outer element has a border.
-- Only change `padding` or `border` through the same variables the radius reads from, so the radius updates with them.
-- A large gap (about `R / 2` or more) uses the exception, not plain subtraction.
+```css
+/* Example code for the Tailwind stylesheet */
+@import "tailwindcss";
+
+@utility corner-squircle {
+  corner-shape: squircle;
+}
+```
+
+```html
+<!-- Example code for a button and an image inside a card -->
+<button class="rounded-3xl corner-squircle px-6 py-3">Buy</button>
+
+<div class="rounded-3xl corner-squircle p-3">
+  <img class="rounded-xl corner-squircle" src="photo.jpg" alt="">
+</div>
+```
 
 ## Motion
 - Subtle and fast (150-250ms), ease-out. Purpose only: feedback and state change.

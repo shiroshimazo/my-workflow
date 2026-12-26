@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "08af071ef24130e0",
+        "id": "5e56661422219faa",
         "type": "tabs",
         "children": [
           {
-            "id": "78cd7e25b99e7472",
+            "id": "cb9846c9894873bd",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "ai-workflow/09-design-token-guide.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "09-design-token-guide"
+              "title": "New tab"
             }
           }
         ]
@@ -187,18 +183,19 @@
       "bases:Create new base": false
     }
   },
-  "active": "78cd7e25b99e7472",
+  "active": "cb9846c9894873bd",
   "lastOpenFiles": [
-    "ai-workflow/10-data-presentation.md",
     "ai-workflow/08-visual-style-rules.md",
+    "file:C:/Users/Jeremy/.codex/AGENTS.md",
+    "ai-workflow/AGENTS.md",
     "ai-workflow/09-design-token-guide.md",
+    "ai-workflow/10-data-presentation.md",
     "ai-workflow/07-validation-rules.md",
     "ai-workflow/06-design-rules.md",
     "ai-workflow/02-process.md",
     "ai-workflow/03-code-standards.md",
     "ai-workflow/01-introduction.md",
     "ai-workflow/05-review-checklist.md",
-    "ai-workflow/AGENTS.md",
     "ai-workflow/00-README.md",
     "ai-workflow/09-DESIGN-TOKENS.md",
     "ai-workflow/03 - Code Standards.md",
@@ -215,7 +212,6 @@
     "README.md",
     "LICENSE.md",
     "Untitled.canvas",
-    "2026-11-14.md",
     "Untitled.base",
     "LICENSE",
     "ai-workflow"
